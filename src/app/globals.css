@@ -1,0 +1,567 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&display=swap');
+
+/* ======================== */
+/* Ховер для меню в хедері */
+header nav a {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+header nav a:hover {
+  color: #C4A76B;
+  transform: scale(1.05);
+}
+
+/* ======================== */
+/* Стиль для футера */
+.footer__item {
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.footer__item:hover,
+.footer__item:focus {
+  color: #C4A76B;
+  transform: translateX(3px);
+}
+
+/* ======================== */
+/* Показ блоку телефону при наведенні */
+.phone-container:hover .phone-popup {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ======================== */
+/* Центр: категорії */
+.categories-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: 25px 0;
+  position: relative;
+  z-index: 50; /* Щоб меню було поверх банера */
+}
+
+/* Основна категорія */
+.category-title {
+  margin: 0;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #000;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.category-title:hover {
+  color: #C4A76B;
+  transform: translateY(-2px);
+}
+
+/* ======================== */
+/* Головне dropdown меню */
+.category-dropdown {
+  position: relative;
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background-color: #fff;
+  color: #000;
+  border-radius: 12px;
+  padding: 15px 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 10px 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 9999; /* поверх банера */
+}
+
+/* Показуємо dropdown при наведенні */
+.category-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Елемент dropdown */
+.dropdown-item-wrapper {
+  position: relative;
+}
+
+.dropdown-item {
+  margin: 0;
+  cursor: pointer;
+  font-weight: bold;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.dropdown-item:hover {
+  color: #C4A76B;
+  transform: translateY(-2px);
+}
+
+/* Підменю */
+.sub-dropdown {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 10px 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  min-width: 180px;
+  z-index: 10000;
+}
+
+/* Показ підменю */
+.dropdown-item-wrapper:hover .sub-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Елементи підменю */
+.sub-dropdown-item {
+  margin: 0;
+  cursor: pointer;
+  font-weight: normal;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.sub-dropdown-item:hover {
+  color: #C4A76B;
+  transform: translateX(3px);
+}
+
+/* ======================== */
+/* Основна частина */
+.main-content {
+  padding: 40px;
+  min-height: 80vh;
+  background-color: #C4A76B;
+  text-align: center;
+}
+
+.main-content h1 {
+  color: #000;
+}
+
+.main-content p {
+  color: #000;
+  margin-top: 20px;
+}
+
+/* ======================== */
+/* Хіти продажів */
+.hit-products-background {
+  padding: 30px 0;
+  background: linear-gradient(135deg, #E0D9B8, #C4A76B);
+}
+
+.hit-products-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 0 20px;
+  cursor: grab;
+  min-height: 400px;
+  scroll-behavior: smooth;
+}
+
+.hit-products-container::-webkit-scrollbar {
+  display: none;
+}
+
+.hit-product-item {
+  flex: 0 0 220px;
+  background-color: #D9C97F;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  min-height: 350px;
+  position: relative;
+  color: #fff;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hit-product-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.hit-product-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.hit-product-item h3 {
+  text-align: center;
+  margin: 10px 0 5px;
+  font-size: 1.1rem;
+}
+
+.hit-product-item p {
+  text-align: center;
+  font-weight: bold;
+  color: #8A774B;
+}
+
+.hit-product-item button {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #8A774B;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hit-product-item button:hover {
+  background-color: #C4A76B;
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* ======================== */
+/* Міні-гра */
+.mini-game-container {
+  background-color: #1E1E1E;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 30px auto;
+  text-align: center;
+  max-width: 800px;
+}
+
+.mini-game-container h2 {
+  margin-bottom: 10px;
+}
+
+.mini-game-container #miniGame {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.mini-game-container .drone {
+  width: 60px;
+  height: 60px;
+  background-color: #C4A76B;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+  transition: transform 0.2s;
+}
+
+/* ======================== */
+/* Банери */
+.hit-banner {
+  width: 100%;
+  max-width: 1920px;
+  margin: 20px auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ======================== */
+/* Ефект появи */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ======================== */
+/* Адаптивність */
+@media (max-width: 1024px) {
+  .hit-products-container {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .categories-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .hit-products-container {
+    flex-direction: column;
+    overflow-x: hidden;
+    padding: 0 10px;
+    min-height: auto;
+  }
+
+  .hit-product-item {
+    flex: 1 1 90%;
+    min-height: 320px;
+  }
+
+  .hit-product-item img {
+    height: 160px;
+  }
+
+  .hit-product-item h3 {
+    font-size: 1rem;
+  }
+
+  .hit-product-item p {
+    font-size: 0.95rem;
+  }
+
+  .hit-product-item button {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .mini-game-container h2 {
+    font-size: 1rem;
+  }
+
+  .mini-game-container .drone {
+    width: 50px;
+    height: 50px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hit-product-item {
+    flex: 1 1 95%;
+  }
+
+  .hit-product-item img {
+    height: 140px;
+  }
+
+  .mini-game-container h2 {
+    font-size: 0.95rem;
+  }
+
+  .mini-game-container .drone {
+    width: 40px;
+    height: 40px;
+    font-size: 11px;
+  }
+} /* ← тут закривається медіа-запит */
+
+
+/* ======================== */
+/* Центрування сторінки “Плитоноски” */
+.page-wrap,
+main,
+.category-page,
+.products-page,
+.container,
+.catalog-page {
+  max-width: 1280px;           /* ширина контенту */
+  margin-left: auto;           /* центр */
+  margin-right: auto;          /* центр */
+  padding-left: 16px;          /* відступи з боків */
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+/* Центрування панелі фільтрів */
+.filters-bar,
+.filters,
+.sorting-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Сітка карток товарів */
+.products-grid,
+.products,
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  justify-content: center;
+  align-content: start;
+  place-items: center;
+  text-align: center;
+}
+
+/* Для запобігання розтягуванню фону */
+body {
+  overflow-x: hidden;
+}
+
+/* ======================== */
+/* Відновлення фірмового шрифту */
+body,
+main,
+.page-wrap,
+.container,
+.products-page,
+.catalog-page {
+  font-family: 'Unbounded', sans-serif !important;
+  font-size: 14px; /* ✅ повертає стандартний розмір */
+  color: #333;
+}
+
+/* Розмір шрифту в головному меню “Спорядження” */
+.category-title {
+  font-size: 1.rem !important;   /* ↑ головні назви (наприклад: Спорядження) */
+}
+
+.dropdown-item,
+.sub-dropdown-item {
+  font-size: 1.1rem !important;   /* ↓ пункти в списку (наприклад: Плитоноски, Підсумки) */
+}
+
+.dropdown-menu {
+  font-family: 'Unbounded', sans-serif !important; /* щоб було фірмово */
+}
+
+/* НІЧОГО не обрізати у верхньому блоці */
+header, nav, .site-header, .topbar, .page-wrap, .categories-container {
+  overflow: visible !important;
+}
+
+/* Якір під "Спорядженням" + центрування */
+.categories-container .category-dropdown {
+  position: relative !important;
+}
+
+.categories-container .dropdown-menu{
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+
+  z-index: 9999 !important;
+  max-width: min(96vw, 1100px) !important;
+  min-width: 0 !important;
+
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(150px, 1fr)) !important;
+  gap: 12px 18px !important;
+  padding: 14px 18px !important;
+  border-radius: 12px !important;
+}
+
+.categories-container .dropdown-item,
+.categories-container .sub-dropdown-item{
+  font-size: 1rem !important;
+  line-height: 1.15 !important;
+  font-weight: 800 !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  text-align: center !important;
+  padding: 6px 8px !important;
+}
+
+/* --- Фікс дропдауну "Спорядження" — нічого не обрізаємо зліва/справа --- */
+.categories-container,
+.categories-container .category-dropdown {
+  overflow: visible !important;                 /* про всяк випадок */
+  position: relative !important;
+}
+
+.categories-container .dropdown-menu{
+  position: absolute !important;
+  top: calc(100% + 8px) !important;             /* чітко під "Спорядженням" */
+  left: 50% !important;
+  transform: translateX(-50%) !important;       /* центр відносно кнопки */
+
+  /* головне: робимо внутрішній запас і не даємо вилізти за екран */
+  padding: 16px 24px !important;                /* запас зліва/справа, щоб текст не торкався краю */
+  box-sizing: border-box !important;
+  max-width: min(96vw, 1120px) !important;      /* не ширше екрана */
+  min-width: 0 !important;                      /* перебиваємо інлайн min-width */
+
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(160px, 1fr)) !important;
+  gap: 12px 20px !important;
+  border-radius: 12px !important;
+  overflow: visible !important;                 /* нічого не ріжемо всередині */
+}
+
+/* елементи — без центрування тексту, дозволяємо перенос */
+.categories-container .dropdown-item,
+.categories-container .sub-dropdown-item{
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+
+  text-align: left !important;                  /* ← було по центру, через це виглядало гірше */
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+
+  padding: 6px 0 !important;                    /* компактніше в колонці */
+  margin: 0 !important;
+  max-width: 260px !important;                  /* щоб текст не розтягував колонку */
+}
+
+/* обгортка пункту займає всю ширину своєї колонки */
+.categories-container .dropdown-item-wrapper{
+  width: 100% !important;
+}
+
+/* адаптив: 3/2/1 колонки, щоб ніколи не обрізало */
+@media (max-width: 1200px){
+  .categories-container .dropdown-menu{
+    grid-template-columns: repeat(3, minmax(160px, 1fr)) !important;
+  }
+}
+@media (max-width: 900px){
+  .categories-container .dropdown-menu{
+    grid-template-columns: repeat(2, minmax(160px, 1fr)) !important;
+  }
+}
+@media (max-width: 560px){
+  .categories-container .dropdown-menu{
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+
+
